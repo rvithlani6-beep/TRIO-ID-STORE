@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>TRIO ID STORE | Free Fire & BGMI</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        dark: "#0b0f19",
+        cyan: "#19efff",
+        purple: "#8b5cf6"
+      }
+    }
+  }
+}
+</script>
+
+<style>
+
+/* ================= BASIC ================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(25,239,255,.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(139,92,246,.09),
+      transparent 30%
+    ),
+    #0b0f19;
+
+  color: white;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  overflow-x: hidden;
+}
+
+
+/* ================= GRID BACKGROUND ================= */
+
+body::before {
+
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: .12;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.04) 1px,
+      transparent 1px
+    );
+
+  background-size: 45px 45px;
+
+  z-index: -1;
+}
+
+
+/* ================= GRADIENT TEXT ================= */
+
+.gradient-text {
+
+  background:
+    linear-gradient(
+      90deg,
+      #19efff,
+      #8b5cf6,
+      #ec4899
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+
+/* ================= GLASS ================= */
+
+.glass {
+
+  background:
+    rgba(15,20,34,.80);
+
+  backdrop-filter:
+    blur(18px);
+
+  -webkit-backdrop-filter:
+    blur(18px);
+}
+
+
+/* ================= BORDER ================= */
+
+.gradient-border {
+
+  border:
+    1px solid
+    rgba(255,255,255,.10);
+
+  position: relative;
+}
+
+
+/* ================= CARD ================= */
+
+.card {
+
+  background:
+    rgba(15,20,34,.75);
+
+  border:
+    1px solid
+    rgba(255,255,255,.08);
+
+  border-radius:
+    22px;
+
+  transition:
+    .25s ease;
+}
+
+.card:hover {
+
+  transform:
+    translateY(-5px);
+
+  border-color:
+    rgba(25,239,255,.35);
+
+  box-shadow:
+    0 15px 40px
+    rgba(0,0,0,.30);
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+
+  background-image:
+    linear-gradient(
+      rgba(25,239,255,.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(25,239,255,.025) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    45px 45px;
+}
+
+
+/* ================= FLOAT ================= */
+
+.floating {
+
+  animation:
+    floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+
+  0%,100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-8px);
+  }
+
+}
+
+
+/* ================= MOBILE MENU ================= */
+
+.mobile-menu {
+
+  max-height: 0;
+
+  overflow: hidden;
+
+  transition:
+    max-height .3s ease;
+}
+
+.mobile-menu.open {
+
+  max-height:
+    500px;
+}
+
+
+/* ================= INFO CARD ================= */
+
+.info-card {
+
+  background:
+    rgba(20,25,42,.70);
+
+  border:
+    1px solid
+    rgba(255,255,255,.08);
+
+  border-radius:
+    16px;
+
+  padding:
+    22px;
+
+  transition:
+    .25s ease;
+}
+
+.info-card:hover {
+
+  border-color:
+    rgba(25,239,255,.35);
+
+  transform:
+    translateY(-3px);
+}
+
+
+/* ================= SCROLLBAR ================= */
+
+::-webkit-scrollbar {
+
+  width:
+    7px;
+}
+
+::-webkit-scrollbar-track {
+
+  background:
+    #080b12;
+}
+
+::-webkit-scrollbar-thumb {
+
+  background:
+    #19efff;
+
+  border-radius:
+    20px;
+}
+
+
+/* ================= MOBILE FIX ================= */
+
+@media(max-width: 768px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .hero {
+    background-size:
+      32px 32px;
+  }
+
+  section {
+    overflow: hidden;
+  }
+
+}
+
+
+/* ================= SMALL PHONE FIX ================= */
+
+@media(max-width: 420px) {
+
+  .hero-title {
+    font-size:
+      42px !important;
+
+    line-height:
+      .98 !important;
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+class="fixed
+top-0
+left-0
+right-0
+z-50">
+
+<nav
+class="glass
+border-b
+border-white/10">
+
+<div
+class="max-w-7xl
+mx-auto
+px-5">
+
+<div
+class="h-[76px]
+flex
+items-center
+justify-between">
+
+
+<!-- LOGO -->
+
+<a
+href="#home"
+class="flex
+items-center
+gap-3">
+
+<div>
+
+<div
+class="font-black
+tracking-wide
+text-xl">
+
+TRIO
+<span class="text-cyan">
+ID STORE
+</span>
+
+</div>
+
+<div
+class="text-[8px]
+uppercase
+tracking-[3px]
+text-gray-500">
+
+Gaming Marketplace
+
+</div>
+
+</div>
+
+</a>
+
+
+<!-- DESKTOP NAV -->
+
+<div
+class="hidden
+md:flex
+items-center
+gap-7
+text-sm">
+
+<a
+href="#home"
+class="text-gray-300
+hover:text-cyan
+transition">
+
+Home
+
+</a>
+
+<a
+href="#how-to-buy"
+class="text-gray-300
+hover:text-cyan
+transition">
+
+How To Buy
+
+</a>
+
+<a
+href="#free-fire"
+class="text-gray-300
+hover:text-cyan
+transition">
+
+Free Fire
+
+</a>
+
+<a
+href="#bgmi"
+class="text-gray-300
+hover:text-cyan
+transition">
+
+BGMI
+
+</a>
+
+<a
+href="#contact"
+class="text-gray-300
+hover:text-cyan
+transition">
+
+Contact
+
+</a>
+
+<a
+href="https://t.me/trioidstore"
+target="_blank"
+rel="noopener noreferrer"
+
+class="px-5
+py-3
+rounded-xl
+font-bold
+text-black
+
+bg-gradient-to-r
+from-cyan
+to-purple
+
+hover:scale-105
+transition">
+
+<i
+class="fa-brands
+fa-telegram
+mr-2">
+</i>
+
+Telegram
+
+</a>
+
+</div>
+
+
+<!-- MOBILE BUTTON -->
+
+<button
+id="menuButton"
+
+class="md:hidden
+text-2xl
+text-gray-200"
+
+aria-label="Open Menu">
+
+<i
+class="fa-solid
+fa-bars">
+</i>
+
+</button>
+
+</div>
+
+
+<!-- MOBILE MENU -->
+
+<div
+id="mobileMenu"
+class="mobile-menu
+md:hidden">
+
+<div
+class="pb-5
+pt-2
+space-y-1">
+
+<a
+href="#home"
+class="block
+p-3
+rounded-lg
+hover:bg-white/5">
+
+Home
+
+</a>
+
+<a
+href="#how-to-buy"
+class="block
+p-3
+rounded-lg
+hover:bg-white/5">
+
+How To Buy
+
+</a>
+
+<a
+href="#free-fire"
+class="block
+p-3
+rounded-lg
+hover:bg-white/5">
+
+Free Fire
+
+</a>
+
+<a
+href="#bgmi"
+class="block
+p-3
+rounded-lg
+hover:bg-white/5">
+
+BGMI
+
+</a>
+
+<a
+href="#contact"
+class="block
+p-3
+rounded-lg
+hover:bg-white/5">
+
+Contact
+
+</a>
+
+<a
+href="https://t.me/trioidstore"
+target="_blank"
+rel="noopener noreferrer"
+
+class="block
+text-center
+p-3
+rounded-lg
+
+bg-gradient-to-r
+from-cyan
+to-purple
+
+text-black
+font-bold">
+
+<i
+class="fa-brands
+fa-telegram
+mr-2">
+</i>
+
+Join Telegram
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section
+id="home"
+
+class="hero
+pt-32
+pb-16
+px-5">
+
+<div
+class="max-w-7xl
+mx-auto">
+
+<div
+class="grid
+lg:grid-cols-2
+gap-12
+items-center">
+
+
+<!-- HERO TEXT -->
+
+<div>
+
+<div
+class="inline-flex
+items-center
+gap-2
+px-4
+py-2
+rounded-full
+border
+border-cyan/30
+bg-cyan/5
+text-cyan
+text-xs
+font-bold
+mb-6">
+
+<span
+class="w-2
+h-2
+rounded-full
+bg-green-400">
+</span>
+
+TRIO ID STORE IS LIVE
+
+</div>
+
+
+<h1
+class="hero-title
+text-5xl
+sm:text-6xl
+lg:text-7xl
+font-black
+leading-none">
+
+FREE FIRE
+
+<span class="gradient-text">
+&
+</span>
+
+BGMI
+
+<span class="gradient-text">
+ID STORE
+</span>
+
+</h1>
+
+
+<p
+class="mt-7
+text-gray-400
+leading-7
+max-w-xl">
+
+Welcome to
+<span class="text-white font-bold">
+TRIO ID STORE
+</span>,
+
+a gaming marketplace
+for Free Fire and BGMI
+account information and
+listing updates.
+
+</p>
+
+
+<p
+class="mt-4
+text-gray-500
+text-sm
+leading-6
+max-w-xl">
+
+Check account information,
+review available details and
+contact our official Telegram
+community for current updates.
+
+</p>
+
+
+<!-- BUTTONS -->
+
+<div
+class="flex
+flex-col
+sm:flex-row
+gap-4
+mt-8">
+
+<a
+href="#free-fire"
+
+class="px-7
+py-4
+rounded-xl
+bg-gradient-to-r
+from-cyan
+to-purple
+text-black
+font-black
+text-center
+hover:scale-[1.03]
+transition">
+
+<i
+class="fa-solid
+fa-fire
+mr-2">
+</i>
+
+Free Fire
+
+</a>
+
+
+<a
+href="#bgmi"
+
+class="px-7
+py-4
+rounded-xl
+border
+border-white/15
+bg-white/5
+font-bold
+text-center
+hover:border-purple-400
+transition">
+
+<i
+class="fa-solid
+fa-gamepad
+mr-2
+text-purple-400">
+</i>
+
+BGMI
+
+</a>
+
+</div>
+
+
+<!-- STATS -->
+
+<div
+class="grid
+grid-cols-3
+gap-3
+mt-8
+max-w-md">
+
+<div
+class="glass
+rounded-xl
+p-4
+border
+border-white/10">
+
+<div
+class="text-xl
+font-black
+text-cyan">
+
+24/7
+
+</div>
+
+<div
+class="text-[10px]
+text-gray-500
+uppercase
+mt-1">
+
+Updates
+
+</div>
+
+</div>
+
+
+<div
+class="glass
+rounded-xl
+p-4
+border
+border-white/10">
+
+<div
+class="text-xl
+font-black
+text-purple-400">
+
+2
+
+</div>
+
+<div
+class="text-[10px]
+text-gray-500
+uppercase
+mt-1">
+
+Games
+
+</div>
+
+</div>
+
+
+<div
+class="glass
+rounded-xl
+p-4
+border
+border-white/10">
+
+<div
+class="text-xl
+font-black
+text-green-400">
+
+DM
+
+</div>
+
+<div
+class="text-[10px]
+text-gray-500
+uppercase
+mt-1">
+
+Telegram
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- HERO DESIGN -->
+
+<div
+class="flex
+justify-center
+items-center
+py-8">
+
+<div
+class="floating
+text-center">
+
+<div
+class="text-7xl
+sm:text-8xl
+font-black">
+
+TRIO
+
+</div>
+
+<div
+class="text-4xl
+sm:text-6xl
+font-black
+gradient-text">
+
+ID STORE
+
+</div>
+
+<div
+class="mt-4
+text-xs
+tracking-[5px]
+text-gray-500">
+
+FREE FIRE • BGMI
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW TO BUY
+===================================================== -->
+
+<section
+id="how-to-buy"
+class="py-16
+px-5">
+
+<div
+class="max-w-7xl
+mx-auto">
+
+<div
+class="text-center
+max-w-2xl
+mx-auto
+mb-10">
+
+<div
+class="text-cyan
+text-xs
+font-black
+tracking-[4px]">
+
+SIMPLE PROCESS
+
+</div>
+
+<h2
+class="text-4xl
+sm:text-5xl
+font-black
+mt-3">
+
+HOW TO
+<span class="gradient-text">
+CHECK
+</span>
+
+</h2>
+
+<p
+class="text-gray-500
+mt-4">
+
+Follow these simple steps
+to check account information.
+
+</p>
+
+</div>
+
+
+<div
+class="grid
+md:grid-cols-3
+gap-5">
+
+
+<!-- STEP 1 -->
+
+<div
+class="card
+p-7">
+
+<div
+class="w-14
+h-14
+rounded-xl
+bg-cyan/10
+border
+border-cyan/20
+flex
+items-center
+justify-center">
+
+<i
+class="fa-solid
+fa-magnifying-glass
+text-cyan
+text-xl">
+</i>
+
+</div>
+
+<div
+class="text-cyan
+font-black
+text-sm
+mt-6">
+
+STEP 01
+
+</div>
+
+<h3
+class="text-xl
+font-black
+mt-2">
+
+Browse
+
+</h3>
+
+<p
+class="text-gray-500
+text-sm
+leading-6
+mt-3">
+
+Browse the Free Fire
+and BGMI information
+available on the website.
+
+</p>
+
+</div>
+
+
+<!-- STEP 2 -->
+
+<div
+class="card
+p-7">
+
+<div
+class="w-14
+h-14
+rounded-xl
+bg-purple-500/10
+border
+border-purple-400/20
+flex
+items-center
+justify-center">
+
+<i
+class="fa-solid
+fa-list-check
+text-purple-400
+text-xl">
+</i>
+
+</div>
+
+<div
+class="text-purple-400
+font-black
+text-sm
+mt-6">
+
+STEP 02
+
+</div>
+
+<h3
+class="text-xl
+font-black
+mt-2">
+
+Check Details
+
+</h3>
+
+<p
+class="text-gray-500
+text-sm
+leading-6
+mt-3">
+
+Review the account
+level, rank and available
+items information.
+
+</p>
+
+</div>
+
+
+<!-- STEP 3 -->
+
+<div
+class="card
+p-7">
+
+<div
+class="w-14
+h-14
+rounded-xl
+bg-green-500/10
+border
+border-green-400/20
+flex
+items-center
+justify-center">
+
+<i
+class="fa-brands
+fa-telegram
+text-green-400
+text-xl">
+</i>
+
+</div>
+
+<div
+class="text-green-400
+font-black
+text-sm
+mt-6">
+
+STEP 03
+
+</div>
+
+<h3
+class="text-xl
+font-black
+mt-2">
+
+Contact
+
+</h3>
+
+<p
+class="text-gray-500
+text-sm
+leading-6
+mt-3">
+
+Contact the official
+Telegram community
+for current information.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FREE FIRE
+===================================================== -->
+
+<section
+id="free-fire"
+class="py-16
+px-5">
+
+<div
+class="max-w-7xl
+mx-auto">
+
+
+<div
+class="text-center
+max-w-2xl
+mx-auto
+mb-10">
+
+<div
+class="text-cyan
+text-xs
+font-black
+tracking-[4px]">
+
+FREE FIRE
+
+</div>
+
+<h2
+class="text-4xl
+sm:text-5xl
+font-black
+mt-3">
+
+FREE FIRE
+<span class="gradient-text">
+INFORMATION
+</span>
+
+</h2>
+
+<p
+class="text-gray-500
+mt-4">
+
+Information that can be
+checked for Free Fire accounts.
+
+</p>
+
+</div>
+
+
+<div
+class="card
+p-6
+sm:p-8">
+
+
+<div
+class="flex
+items-center
+justify-between
+gap-5
+mb-8">
+
+<div>
+
+<div
+class="text-3xl
+font-black">
+
+Free Fire
+
+</div>
+
+<div
+class="text-gray-500
+text-sm
+mt-2">
+
+Account Information
+
+</div>
+
+</div>
+
+<div
+class="text-4xl
+text-cyan">
+
+<i
+class="fa-solid
+fa-fire">
+</i>
+
+</div>
+
+</div>
+
+
+<div
+class="grid
+sm:grid-cols-2
+lg:grid-cols-4
+gap-4">
+
+
+<div
+class="info-card">
+
+<div
+class="text-cyan
+font-black
+text-xl">
+
+LEVEL
+
+</div>
+
+<p
+class="text-gray-500
+text-sm
+mt-3
+leading-6">
+
+Check the account
+level of the listing.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<div
+class="text-purple-400
+font-black
+text-xl">
+
+RANK
+
+</div>
+
+<p
+class="text-gray-500
+text-sm
+mt-3
+leading-6">
+
+Review available
+rank information.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<div
+class="text-green-400
+font-black
+text-xl">
+
+ITEMS
+
+</div>
+
+<p
+class="text-gray-500
+text-sm
+mt-3
+leading-6">
+
+Check available
+in-game items.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<div
+class="text-cyan
+font-black
+text-xl">
+
+DETAILS
+
+</div>
+
+<p
+class="text-gray-500
+text-sm
+mt-3
+leading-6">
+
+Review the information
+provided for the account.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div
+class="mt-8
+pt-7
+border-t
+border-white/10">
+
+<h3
+class="text-xl
+font-black
+text-cyan
+mb-5">
+
+Free Fire Account Information
+
+</h3>
+
+
+<div
+class="grid
+md:grid-cols-2
+gap-4">
+
+
+<div
+class="info-card">
+
+<h4
+class="font-black">
+
+Account Level
+
+</h4>
+
+<p
+class="text-gray-500
+text-sm
+mt-2
+leading-6">
+
+The account level can be
+checked with the listing details.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<h4
+class="font-black">
+
+Rank Information
+
+</h4>
+
+<p
+class="text-gray-500
+text-sm
+mt-2
+leading-6">
+
+Available rank and progression
+information can be reviewed.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<h4
+class="font-black">
+
+Weapon Information
+
+</h4>
+
+<p
+class="text-gray-500
+text-sm
+mt-2
+leading-6">
+
+Available weapon and
+skin information can be checked.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<h4
+class="font-black">
+
+Rare Items
+
+</h4>
+
+<p
+class="text-gray-500
+text-sm
+mt-2
+leading-6">
+
+Any notable items included
+with a listing can be checked.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div
+class="mt-8
+pt-7
+border-t
+border-white/10
+flex
+flex-col
+sm:flex-row
+items-center
+justify-between
+gap-5">
+
+<div>
+
+<h3
+class="font-black
+text-xl">
+
+Want More Information?
+
+</h3>
+
+<p
+class="text-gray-500
+text-sm
+mt-2">
+
+Check the official Telegram
+community for updates.
+
+</p>
+
+</div>
+
+
+<a
+href="https://t.me/trioidstore"
+target="_blank"
+rel="noopener noreferrer"
+
+class="px-6
+py-3
+rounded-xl
+bg-gradient-to-r
+from-cyan
+to-purple
+text-black
+font-black
+hover:scale-105
+transition">
+
+<i
+class="fa-brands
+fa-telegram
+mr-2">
+</i>
+
+Telegram
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     BGMI
+===================================================== -->
+
+<section
+id="bgmi"
+class="py-16
+px-5
+bg-black/10">
+
+<div
+class="max-w-7xl
+mx-auto">
+
+
+<div
+class="text-center
+max-w-2xl
+mx-auto
+mb-10">
+
+<div
+class="text-purple-400
+text-xs
+font-black
+tracking-[4px]">
+
+BGMI
+
+</div>
+
+<h2
+class="text-4xl
+sm:text-5xl
+font-black
+mt-3">
+
+BGMI
+<span class="gradient-text">
+INFORMATION
+</span>
+
+</h2>
+
+<p
+class="text-gray-500
+mt-4">
+
+Information that can be
+checked for BGMI accounts.
+
+</p>
+
+</div>
+
+
+<div
+class="card
+p-6
+sm:p-8">
+
+
+<div
+class="flex
+items-center
+justify-between
+gap-5
+mb-8">
+
+<div>
+
+<div
+class="text-3xl
+font-black">
+
+BGMI
+
+</div>
+
+<div
+class="text-gray-500
+text-sm
+mt-2">
+
+Account Information
+
+</div>
+
+</div>
+
+<div
+class="text-4xl
+text-purple-400">
+
+<i
+class="fa-solid
+fa-gamepad">
+</i>
+
+</div>
+
+</div>
+
+
+<div
+class="grid
+sm:grid-cols-2
+lg:grid-cols-4
+gap-4">
+
+
+<div
+class="info-card">
+
+<div
+class="text-purple-400
+font-black
+text-xl">
+
+LEVEL
+
+</div>
+
+<p
+class="text-gray-500
+text-sm
+mt-3
+leading-6">
+
+Check the account
+level of the listing.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<div
+class="text-cyan
+font-black
+text-xl">
+
+RANK
+
+</div>
+
+<p
+class="text-gray-500
+text-sm
+mt-3
+leading-6">
+
+Review available
+rank and tier information.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<div
+class="text-green-400
+font-black
+text-xl">
+
+ITEMS
+
+</div>
+
+<p
+class="text-gray-500
+text-sm
+mt-3
+leading-6">
+
+Check available outfits,
+skins and items.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<div
+class="text-purple-400
+font-black
+text-xl">
+
+DETAILS
+
+</div>
+
+<p
+class="text-gray-500
+text-sm
+mt-3
+leading-6">
+
+Review the available
+account information.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div
+class="mt-8
+pt-7
+border-t
+border-white/10">
+
+<h3
+class="text-xl
+font-black
+text-purple-400
+mb-5">
+
+BGMI Account Information
+
+</h3>
+
+
+<div
+class="grid
+md:grid-cols-2
+gap-4">
+
+
+<div
+class="info-card">
+
+<h4
+class="font-black">
+
+Account Level
+
+</h4>
+
+<p
+class="text-gray-500
+text-sm
+mt-2
+leading-6">
+
+The account level can be
+checked with the listing details.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<h4
+class="font-black">
+
+Rank & Tier
+
+</h4>
+
+<p
+class="text-gray-500
+text-sm
+mt-2
+leading-6">
+
+Available rank and tier
+information can be reviewed.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<h4
+class="font-black">
+
+Outfits & Items
+
+</h4>
+
+<p
+class="text-gray-500
+text-sm
+mt-2
+leading-6">
+
+Available outfits, skins
+and items can be checked.
+
+</p>
+
+</div>
+
+
+<div
+class="info-card">
+
+<h4
+class="font-black">
+
+Account Details
+
+</h4>
+
+<p
+class="text-gray-500
+text-sm
+mt-2
+leading-6">
+
+Review the information
+provided for the account.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div
+class="mt-8
+pt-7
+border-t
+border-white/10
+flex
+flex-col
+sm:flex-row
+items-center
+justify-between
+gap-5">
+
+<div>
+
+<h3
+class="font-black
+text-xl">
+
+Want BGMI Information?
+
+</h3>
+
+<p
+class="text-gray-500
+text-sm
+mt-2">
+
+Check the official Telegram
+community for updates.
+
+</p>
+
+</div>
+
+
+<a
+href="https://t.me/trioidstore"
+target="_blank"
+rel="noopener noreferrer"
+
+class="px-6
+py-3
+rounded-xl
+
+bg-gradient-to-r
+from-purple-500
+to-cyan
+
+text-black
+font-black
+
+hover:scale-105
+transition">
+
+<i
+class="fa-brands
+fa-telegram
+mr-2">
+</i>
+
+BGMI Listings
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TRUST
+===================================================== -->
+
+<section
+class="py-16
+px-5">
+
+<div
+class="max-w-7xl
+mx-auto">
+
+<div
+class="card
+p-6
+sm:p-8">
+
+<div
+class="grid
+md:grid-cols-3
+gap-7">
+
+
+<div
+class="flex
+items-start
+gap-4">
+
+<div
+class="w-14
+h-14
+shrink-0
+rounded-xl
+bg-cyan/10
+border
+border-cyan/20
+flex
+items-center
+justify-center">
+
+<i
+class="fa-solid
+fa-shield-halved
+text-cyan
+text-xl">
+</i>
+
+</div>
+
+<div>
+
+<h3
+class="font-black">
+
+CHECK DETAILS
+
+</h3>
+
+<p
+class="text-gray-500
+text-xs
+leading-5
+mt-2">
+
+Review account information
+before making decisions.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div
+class="flex
+items-start
+gap-4">
+
+<div
+class="w-14
+h-14
+shrink-0
+rounded-xl
+bg-purple-500/10
+border
+border-purple-400/20
+flex
+items-center
+justify-center">
+
+<i
+class="fa-solid
+fa-user-shield
+text-purple-400
+text-xl">
+</i>
+
+</div>
+
+<div>
+
+<h3
+class="font-black">
+
+OFFICIAL CHANNEL
+
+</h3>
+
+<p
+class="text-gray-500
+text-xs
+leading-5
+mt-2">
+
+Use the official Telegram
+contact for updates.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div
+class="flex
+items-start
+gap-4">
+
+<div
+class="w-14
+h-14
+shrink-0
+rounded-xl
+bg-green-500/10
+border
+border-green-400/20
+flex
+items-center
+justify-center">
+
+<i
+class="fa-solid
+fa-bolt
+text-green-400
+text-xl">
+</i>
+
+</div>
+
+<div>
+
+<h3
+class="font-black">
+
+QUICK UPDATES
+
+</h3>
+
+<p
+class="text-gray-500
+text-xs
+leading-5
+mt-2">
+
+Get current information
+through Telegram.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section
+id="contact"
+class="px-5
+pb-16">
+
+<div
+class="max-w-5xl
+mx-auto">
+
+<div
+class="card
+text-center
+p-8
+sm:p-12
+border-cyan/20">
+
+<div
+class="text-cyan
+text-xs
+font-black
+tracking-[4px]">
+
+GET IN TOUCH
+
+</div>
+
+
+<h2
+class="text-4xl
+sm:text-5xl
+font-black
+mt-4">
+
+CHECK
+
+<span class="gradient-text">
+LATEST UPDATES
+</span>
+
+</h2>
+
+
+<p
+class="text-gray-500
+max-w-2xl
+mx-auto
+mt-5
+leading-7">
+
+For the latest Fre
